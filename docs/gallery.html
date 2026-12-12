@@ -68,6 +68,18 @@
       margin-bottom: 30px;
     }
 
+    h2 {
+      color: #0077cc;
+      margin-top: 35px;
+      margin-bottom: 10px;
+    }
+
+    .section-intro {
+      margin: 0 0 20px;
+      color: #555;
+      line-height: 1.5;
+    }
+
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -84,7 +96,13 @@
     }
 
     .gallery img:hover {
-      transform: scale(1.05);
+      transform: scale(1.03);
+    }
+
+    .gallery-divider {
+      margin: 45px 0;
+      border: 0;
+      border-top: 1px solid #ccc;
     }
 
     footer {
@@ -112,7 +130,11 @@
       }
 
       main {
-        padding: 20px 10px;
+        padding: 20px 10px 50px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -128,7 +150,9 @@
 <body>
   <header>
     <div class="container header-content">
-      <a href="index.html"><img src="images/situs-place-sign.jpg" alt="Situs Place Logo" class="logo"></a>
+      <a href="index.html">
+        <img src="images/situs-place-sign.jpg" alt="Situs Place Logo" class="logo">
+      </a>
       <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -142,10 +166,21 @@
   </header>
 
   <main>
-    <h1>Annual Meeting 2025</h1>
-<!--    <a href="oldphotos/index.html" class="old-photos-link">&larr; View Old Photos</a>   -->
+    <h1>Neighborhood Photo Gallery</h1>
 
-    <div class="gallery" id="gallery"></div>
+    <!-- KC Christmas Collective -->
+    <h2>KC Christmas Collective 2026</h2>
+    <p class="section-intro">
+      Four of our Situs Place residents enjoyed the 7th Annual Christmas Concert.
+      Here are a few photos from the evening!
+    </p>
+    <div class="gallery" id="christmasGallery"></div>
+
+    <hr class="gallery-divider">
+
+    <!-- Annual Meeting 2025 -->
+    <h2>Annual Meeting 2025</h2>
+    <div class="gallery" id="meetingGallery"></div>
   </main>
 
   <footer>
@@ -153,44 +188,58 @@
   </footer>
 
   <script>
-    // Array of new images in images/ folder
-    const images = [
-"meeting1.jpeg",
-"meeting2.jpeg",
-"meeting3.jpeg",
-"meeting4.jpeg",
-"meeting5.jpeg",
-"meeting6.jpeg",
-"meeting7.jpeg",
-"meeting8.jpeg",
-"meeting9.jpeg",
-"meeting10.jpeg",
-"meeting11.jpeg",
-"meeting12.jpeg",
-"meeting13.jpeg",
-"meeting14.jpg",
-"meeting15.jpg",
-"meeting16.jpg",
-"meeting17.jpg",
-"meeting18.jpg",
-"meeting19.jpg",
-"meeting20.jpg",
-"meeting21.jpg",
-"meeting22.jpg",
-"meeting23.jpeg",
-"meeting24.jpeg",
-"meeting25.jpeg"
-      // Add more new filenames here as needed
+    // Christmas Concert Photos.
+    // Upload these files to the images folder using these exact names.
+    const christmasImages = [
+      "christmas1.jpg",
+      "christmas2.jpg",
+      "christmas3.jpg",
+      "christmas4.jpg"
     ];
 
-    const galleryDiv = document.getElementById('gallery');
+    // Annual Meeting 2025 Photos.
+    const meetingImages = [
+      "meeting1.jpeg",
+      "meeting2.jpeg",
+      "meeting3.jpeg",
+      "meeting4.jpeg",
+      "meeting5.jpeg",
+      "meeting6.jpeg",
+      "meeting7.jpeg",
+      "meeting8.jpeg",
+      "meeting9.jpeg",
+      "meeting10.jpeg",
+      "meeting11.jpeg",
+      "meeting12.jpeg",
+      "meeting13.jpeg",
+      "meeting14.jpg",
+      "meeting15.jpg",
+      "meeting16.jpg",
+      "meeting17.jpg",
+      "meeting18.jpg",
+      "meeting19.jpg",
+      "meeting20.jpg",
+      "meeting21.jpg",
+      "meeting22.jpg",
+      "meeting23.jpeg",
+      "meeting24.jpeg",
+      "meeting25.jpeg"
+    ];
 
-    images.forEach(file => {
-      const img = document.createElement('img');
-      img.src = `images/${file}`;
-      img.alt = file;
-      galleryDiv.appendChild(img);
-    });
+    function loadGallery(imageFiles, galleryId) {
+      const galleryDiv = document.getElementById(galleryId);
+
+      imageFiles.forEach(file => {
+        const img = document.createElement("img");
+        img.src = `images/${file}`;
+        img.alt = file;
+        img.loading = "lazy";
+        galleryDiv.appendChild(img);
+      });
+    }
+
+    loadGallery(christmasImages, "christmasGallery");
+    loadGallery(meetingImages, "meetingGallery");
   </script>
 </body>
 </html>
