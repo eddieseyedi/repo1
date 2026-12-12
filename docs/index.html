@@ -14,50 +14,108 @@
         gtag('js', new Date());
         gtag('config', 'G-Z0GWZQGTVE');
     </script>
+
     <style>
         .announcement-card {
             background: #fff;
             border-radius: 12px;
             padding: 25px 30px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             line-height: 1.6;
         }
+
         .announcement-card h3 {
             color: #0077cc;
             margin-top: 20px;
         }
+
         .announcement-card ul {
             padding-left: 20px;
         }
+
         .announcement-card a {
             color: #0077cc;
             font-weight: bold;
             text-decoration: none;
         }
+
         .announcement-card a:hover {
             text-decoration: underline;
         }
-    .announcement-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 25px;
-        margin-bottom: 40px;
-    }
 
-    @media (max-width: 768px) {
         .announcement-grid {
-            grid-template-columns: 1fr;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
         }
-    }        
-        
+
+        /* Neighborhood News */
+        .neighborhood-news {
+            margin-top: 35px;
+        }
+
+        .neighborhood-news h2 {
+            color: #0077cc;
+            margin-top: 0;
+        }
+
+        .event-photos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .event-photos img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .event-caption {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .announcement-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-photos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .event-photos img {
+                height: 170px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .event-photos {
+                grid-template-columns: 1fr;
+            }
+
+            .event-photos img {
+                height: 230px;
+            }
+        }
     </style>
 </head>
+
 <body>
+
     <!-- Header -->
     <header>
         <div class="container header-content">
-            <img src="images/memberphotos/situs-place-sign.jpg" alt="Situs Place Logo" class="logo">
+            <img src="images/memberphotos/situs-place-sign.jpg"
+                 alt="Situs Place Logo" class="logo">
+
             <nav>
                 <ul>
                     <li><a href="index.html">Home</a></li>
@@ -79,89 +137,103 @@
         </div>
     </section>
 
-    <!-- this is where we add new sections about latest news etc  Eddie -->
-    
-<!-- HOA Annual Meeting Announcement 
-<section class="container">
-    <div class="announcement-card">
-        <h2>📢 2026 Annual Meeting</h2>
-        <p>
-            <strong>Saturday, November 7, 2026</strong><br>
-            10:30 AM<br>
-            Shawnee Civic Center
-        </p>
 
-        <p>
-            Continental breakfast will be served beginning at 10:30 AM.
-            We encourage every homeowner to attend.
-        </p>
-    </div>
-</section>
--->
-    
-<!-- End HOA Annual Meeting Announcement -->
-<!-- Picnic and Group Directory -->
-<section class="container">
-    <div class="announcement-grid">
-
-        <!-- Picnic -->
+    <!-- Neighborhood News & Events -->
+    <section class="container neighborhood-news">
         <div class="announcement-card">
-            <h2>🌞 Community Picnic</h2>
+
+            <h2>🎄 Neighborhood News & Events</h2>
+
+            <h3>A Little Christmas Cheer!</h3>
 
             <p>
-                Join your neighbors on
-                <strong>Sunday, September 13, 2026</strong>
-                at <strong>1:00 PM</strong> for a fun afternoon together.
+                Four of our Situs Place residents enjoyed an evening of
+                holiday music and Christmas spirit on Friday at the
+                <strong>KC Christmas Collective 7th Annual Christmas Concert</strong>,
+                hosted by husband-and-wife musical duo Ron and Bethany of
+                <a href="https://www.brentertainmentservices.com/"
+                   target="_blank" rel="noopener noreferrer">
+                    B&R Entertainment Services
+                </a>.
             </p>
-
-            <ul>
-                <li>🍔 Burgers & Hot Dogs Provided</li>
-                <li>🍦 Häagen-Dazs Ice Cream</li>
-                <li>🥗 Bring a Side Dish</li>
-                <li>🪑 Bring Your Lawn Chair</li>
-            </ul>
 
             <p>
-                We look forward to seeing everyone!
+                It looks like everyone had a wonderful time enjoying the
+                music and celebrating the holiday season! We're happy to
+                see our neighbors getting out, having fun, and making
+                memories together.
             </p>
-        </div>
 
-        <!-- Resident Groups -->
-        <div class="announcement-card">
-            <h2>🏡 Resident Group Directory</h2>
-        <p>
-            To find out which group your home is in, please check the
-            <strong>Directory Map</strong> in the printed community directory,
-            or <a href="map.html">click here to view the Resident Group Directory online</a>.
-        </p>
+            <p><strong>Here are a few photos from the evening!</strong></p>
 
-        <p>
-            The online directory includes each group and the homes assigned
-            to it, making it easy to identify your group.
-        </p>
+            <!-- Concert Photos -->
+            <div class="event-photos">
 
-        </div>
-    </div>
-</section>
-        
-    <!-- End of the section Eddie -->
-    
-    <!-- News Section -->
-    <section class="news">
-        <div class="container">
-            <h2>Community Reminders</h2>
-            <ul>
-                <!--   <li> <span class="pulse">🏊 Important reminder: HOA dues will increase to $150 per month starting January 2026</span></li>   -->
-                <li>🏡 Board Meeting - Every 3rd Monday of each month at 5:30</li>
-                <li>🏡 No board meeting in December</li>
-            </ul>
+                <img src="images/events/christmas-concert-1.jpg"
+                     alt="Situs Place residents at the Christmas concert">
+
+                <img src="images/events/christmas-concert-2.jpg"
+                     alt="Christmas concert">
+
+                <img src="images/events/christmas-concert-3.jpg"
+                     alt="Christmas concert">
+
+                <img src="images/events/christmas-concert-4.jpg"
+                     alt="Christmas concert">
+
+            </div>
+
+            <p class="event-caption">
+                Situs Place neighbors enjoying the holiday season!
+            </p>
+
         </div>
     </section>
+
+
+    <!-- Resident Group Directory -->
+    <section class="container">
+        <div class="announcement-card">
+
+            <h2>🏡 Resident Group Directory</h2>
+
+            <p>
+                To find out which group your home is in, please check the
+                <strong>Directory Map</strong> in the printed community
+                directory, or
+                <a href="map.html">click here to view the Resident Group
+                Directory online</a>.
+            </p>
+
+            <p>
+                The online directory includes each group and the homes
+                assigned to it, making it easy to identify your group.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- Community Reminders -->
+    <section class="news">
+        <div class="container">
+
+            <h2>Community Reminders</h2>
+
+            <ul>
+                <li>🏡 Board Meeting - Every 3rd Monday of each month at 5:30 PM</li>
+                <li>🏡 No board meeting in December</li>
+            </ul>
+
+        </div>
+    </section>
+
 
     <!-- Footer -->
     <footer>
         <p>© 2025 Situs Place HOA | situsplace.com</p>
         <p>Managed by Situs Place Community Association</p>
     </footer>
+
 </body>
 </html>
